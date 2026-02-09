@@ -1,0 +1,40 @@
+{
+  "project": "HoneyGuard",
+  "developer": "MOATAZQ24",
+  "description": "Deceptive Service Configuration",
+  "services": [
+    {
+      "name": "SSH-Deception",
+      "port": 2222,
+      "protocol": "tcp",
+      "plugin": "ssh_emulator",
+      "interaction_level": "medium",
+      "enabled": true,
+      "description": "Emulates an OpenSSH 8.2 server to capture brute-force attempts."
+    },
+    {
+      "name": "Redis-Trap",
+      "port": 6379,
+      "protocol": "tcp",
+      "plugin": "redis_emulator",
+      "interaction_level": "low",
+      "enabled": true,
+      "description": "Deceptive Redis listener to detect unauthorized database access."
+    },
+    {
+      "name": "Web-Admin-Portal",
+      "port": 8081,
+      "protocol": "http",
+      "plugin": "webapp_emulator",
+      "interaction_level": "medium",
+      "enabled": true,
+      "description": "Fake administrative login portal to capture web-based credentials."
+    }
+  ],
+  "logging": {
+    "level": "DEBUG",
+    "format": "json",
+    "output_file": "./data/honeyguard_activity.log",
+    "console_output": true
+  }
+}

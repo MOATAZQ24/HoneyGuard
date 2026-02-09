@@ -1,0 +1,27 @@
+# HoneyGuard Deception Node - Orchestrated by MOATAZQ24
+version: '3.8'
+
+services:
+  honey-node:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: honeyguard_node_moatazq24
+    ports:
+      - "2222:2222" # SSH Deception
+      - "6379:6379" # Redis Trap
+      - "8081:8081" # Web Admin Portal
+      - "9000:9000" # Intel API
+    volumes:
+      - ../config:/app/config
+      - ../data:/app/data
+    environment:
+      - NODE_NAME=primary-deception-01
+      - DEVELOPER=MOATAZQ24
+    networks:
+      - honey-net
+    restart: always
+
+networks:
+  honey-net:
+    driver: bridge
